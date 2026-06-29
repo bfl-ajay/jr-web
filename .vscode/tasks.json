@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend: Install & Run",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev", "-w", "backend"],
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*nodemon.*",
+          "endsPattern": "^.*listening on port.*"
+        }
+      }
+    },
+    {
+      "label": "Frontend: Install & Run",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "dev", "-w", "frontend"],
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^.*$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*VITE.*",
+          "endsPattern": "^.*Local:.*"
+        }
+      }
+    },
+    {
+      "label": "Full Stack: Dev",
+      "dependsOn": ["Backend: Install & Run", "Frontend: Install & Run"],
+      "problemMatcher": []
+    }
+  ]
+}
